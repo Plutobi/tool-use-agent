@@ -79,14 +79,12 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ── API key ───────────────────────────────────────────────────
 api_key = ""
 if hasattr(st, "secrets"):
     api_key = st.secrets.get("ANTHROPIC_API_KEY", "")
 if not api_key:
     api_key = st.sidebar.text_input("🔑 Anthropic API Key", type="password")
 
-# ── Tool definitions ──────────────────────────────────────────
 TOOLS = [
     {
         "name": "calculator",
@@ -185,7 +183,6 @@ TOOLS = [
     }
 ]
 
-# ── Tool execution ────────────────────────────────────────────
 def run_tool(name, inputs):
     try:
         if name == "calculator":
@@ -329,7 +326,6 @@ def run_tool(name, inputs):
     except Exception as e:
         return {"error": str(e)}
 
-# ── Agentic loop ──────────────────────────────────────────────
 def run_agent(query, model):
     client = anthropic.Anthropic(api_key=api_key)
     messages = [{"role": "user", "content": query}]
@@ -373,7 +369,6 @@ def run_agent(query, model):
 
     return steps, "Max iterations reached."
 
-# ── Sidebar ───────────────────────────────────────────────────
 with st.sidebar:
     st.header("⚙️ Settings")
     model = st.selectbox("Model", ["claude-haiku-4-5-20251001", "claude-sonnet-4-6"])
@@ -390,7 +385,6 @@ with st.sidebar:
     for name, desc in tool_info.items():
         st.markdown(f"**{name}**  \n{desc}")
 
-# ── Main ──────────────────────────────────────────────────────
 st.title("🛠️ Claude Tool-Use Agent")
 st.caption("Claude decides which tools to call, runs them, and synthesizes the final answer.")
 st.divider()
@@ -485,6 +479,4 @@ else:
 if not api_key:
     st.sidebar.warning("Enter your Anthropic API key to get started.")
 
-# ── Footer ────────────────────────────────────────────────────
 st.divider()
-st.caption("12 of 15-Day AI Automation Sprint · Claude Tool-Use (Function Calling) Agent")
